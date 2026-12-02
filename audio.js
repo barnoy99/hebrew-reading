@@ -96,6 +96,20 @@ const Audio2 = (function () {
       current = a;
       a.onended = finish;
       a.onerror = () => runTTS(item, finish);
+
+      /* The clip path needs the same safety net as the speech path. Files from
+         MediaRecorder carry no duration metadata, and on some devices `ended`
+         then never fires — which would leave `playing` true and stall the whole
+         queue, so every later sound goes silent. */
+      clearTimeout(guard);
+      guard = setTimeout(finish, 8000);
+      a.onloadedmetadata = () => {
+        if (isFinite(a.duration) && a.duration > 0) {
+          clearTimeout(guard);
+          guard = setTimeout(finish, a.duration * 1000 + 700);
+        }
+      };
+
       a.play().catch(() => runTTS(item, finish));
       return;
     }

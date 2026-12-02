@@ -6,7 +6,7 @@
      for a very long time. That is how the tablet ended up running a build from
      before sync existed, quietly playing TTS while 46 recordings sat in the
      cloud. So the app checks for a newer build and reloads itself. */
-  const APP_VERSION = 10;
+  const APP_VERSION = 11;
 
   const $  = (sel) => document.querySelector(sel);
   const el = (tag, cls, txt) => {
